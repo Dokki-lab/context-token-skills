@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "slug": "reduce-token-usage",
+  "version": "1.0.0",
+  "description": "Cut AI coding agent token usage and latency via search-before-read, line-windowed inspection, narrow test execution, and concise reporting.",
+  "execution_mode": "instructions_only",
+  "license": "MIT"
+}
