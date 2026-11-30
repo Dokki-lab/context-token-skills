@@ -2,7 +2,7 @@
   "schema_version": 1,
   "slug": "context-window-hygiene",
   "version": "1.0.0",
-  "description": "Maintain peak agent reasoning quality across long sessions using progressive disclosure, externalized state, subagent isolation, and 7-part handoffs.",
+  "description": "Keep long coding-agent sessions accurate with progressive reads, scratch files, subagent isolation, and 7-part handoffs.",
   "execution_mode": "instructions_only",
   "license": "MIT"
 }

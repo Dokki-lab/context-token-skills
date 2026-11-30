@@ -1,43 +1,43 @@
 ---
 name: reduce-token-usage
-description: Reduce token usage, API cost, and context-window bloat in AI coding agents (Claude Code, Codex, Cursor, OpenClaw) without sacrificing code quality. Enforces search-before-read, line-windowed file inspection, narrow verification commands, batch parallel tool calls, and compact diff-anchored replies.
+description: Cut wasted token usage, API spend, and context bloat in coding agents (Claude Code, Codex, Cursor, OpenClaw). Enforces search-before-read, line-windowed file reads, bounded command logs, batched parallel calls, and narrow test runs.
 ---
 
-# Reduce Token Usage (Token-Disciplined Agent Workflow)
+# Reduce Token Usage
 
-Most token burn in coding agents comes from reading entire 1,500-line files blindly, dumping unbounded command logs into context, running full test suites on every tiny edit, and repeating file contents back in prose. Follow these operating habits to cut token consumption dramatically while moving faster.
+Most wasted tokens in coding agents come from four habits: reading entire 1,500-line files blindly, dumping unbounded test or build logs into context, running the full test suite after tiny edits, and pasting code back in prose. Use these rules to spend tokens only on what moves the task forward.
 
 ## When to Use
 
-- Working in large monorepos or long multi-step coding sessions
-- Hitting rate limits, high API spend, or mid-task context compaction
-- Pairing with Claude Code, Codex, Cursor, or autonomous subagents on focused tasks
+- Working inside large monorepos or long multi-file tasks
+- Trying to stay under rate limits, trim API costs, or avoid mid-task context compaction
+- Running Claude Code, Codex, Cursor, or subagents on focused engineering work
 
-## The 7 Token-Saving Rules
+## 7 Rules
 
 ### 1. Search Before You Read
-- Never open a file just to see if a symbol is inside it.
-- Locate exact files and line numbers first with `rg -n` / `git ls-files` / symbol search, capped with `| head -n 40`.
+- Never open a whole file just to see whether a symbol lives there.
+- Find exact paths and line numbers first with `rg -n` or `git ls-files`, capped with `| head -n 40`.
 
-### 2. Read in Line-Numbered Windows, Not Whole Files
+### 2. Read in Line Windows
 - Read 80–200 lines around the matched anchor (`StartLine`/`EndLine` or `sed -n '120,240p'`).
-- Only expand further when the surrounding control flow genuinely requires it.
-- Never re-read a file you already inspected in the same session unless it was modified.
+- Expand only if surrounding control flow actually requires it.
+- Skip re-reading files you already inspected in this session unless they changed.
 
-### 3. Bound Every Command's Output
-- Pipe noisy commands (`npm test`, `git log`, `ls -R`, builds, API responses) through `| head -n 50` or `| tail -n 60`, or redirect full logs to a temp file and grep for `FAIL|ERROR`.
-- Never dump lockfiles (`pnpm-lock.yaml`, `package-lock.json`), minified bundles, or massive JSON fixtures into context.
+### 3. Cap Noisy Command Output
+- Pipe verbose commands (`npm test`, `git log`, builds, API dumps) through `| head -n 50` or `| tail -n 60`, or send full output to a temp file and grep for `FAIL|ERROR`.
+- Never load lockfiles (`pnpm-lock.yaml`, `package-lock.json`), minified bundles, or huge JSON fixtures into context.
 
-### 4. Batch Independent Reads & Checks in Parallel
-- Combine independent lookups into one turn instead of 5 sequential round-trips (each extra turn re-sends the full conversation history!).
+### 4. Batch Independent Lookups
+- Group independent reads or searches into one turn instead of five round-trips. Every extra turn resends the entire conversation history.
 
-### 5. Scale Verification to Actual Diff Impact
-- Start with the narrowest relevant check: single test file → changed tests → targeted typecheck/lint → broader suite only when shared contracts or dependencies changed.
-- Stop at the first relevant failure and fix it before running heavier suites.
+### 5. Run the Narrowest Check First
+- Start with the single affected test file, then changed tests, then lint/typecheck, and run the broader suite only when shared behavior or dependencies changed.
+- Stop at the first real failure and fix it before kicking off heavier jobs.
 
-### 6. Edit Surgically, Never Rewrite Whole Files
-- Use targeted patch/replace edits on the exact block that changed. Avoid regenerating unchanged sections of a large file.
+### 6. Patch Only What Changed
+- Make targeted edits to the exact block that needs to change instead of rewriting whole files.
 
-### 7. Report Outcomes, Not Transcripts
-- Do not paste back code the user can see in the diff.
-- Report: what changed (`path/file.ts:42`), what checks ran and passed, and any remaining risk — in concise bullets.
+### 7. Keep Replies Tight
+- Skip pasting back diffs the user can already read.
+- Summarize what changed (`path/file.ts:42`), which checks ran and passed, and any remaining risk.

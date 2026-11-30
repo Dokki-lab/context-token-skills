@@ -1,43 +1,43 @@
 ---
 name: diff-first-code-review
-description: Run high-signal, diff-first code reviews focused on real bugs, security/authorization gaps, race conditions, silent truncation, and blast radius — citing exact file:line anchors and skipping formatting or style nitpicks. Use when reviewing pull requests, self-reviewing before merge, or auditing risky changes.
+description: Run diff-first code reviews focused on real bugs, authorization gaps, race conditions, silent truncation, and blast radius. Reports line-anchored findings and skips formatting nits that linters already catch.
 ---
 
 # Diff-First Code Review
 
-Review changes like a sharp staff engineer: find bugs that break production, leak data, or corrupt state, and ignore formatting bikeshedding that linters already own.
+Focus code reviews on bugs that break production, leak tenant data, or corrupt state. Leave formatting and taste to the linter.
 
 ## When to Use
 
-- Reviewing a pull request or local diff before marking PR Ready
-- Auditing high-risk changes touching auth, permissions, billing, migrations, or concurrency
-- Doing a fast pre-commit sanity check on your own branch
+- Reviewing a pull request or self-reviewing your own branch before marking it ready
+- Auditing changes that touch auth, permissions, billing, migrations, or concurrency
+- Doing a fast risk check before committing
 
-## Review Order (Highest Risk First)
+## Review Order
 
 ### 1. Scope & Blast Radius
-- Inspect `git diff --stat` and read the PR intent first.
-- Flag unrelated files, unintended lockfile/migration edits, or widened public APIs.
+- Check `git diff --stat` against the stated goal first.
+- Flag unrelated files, accidental lockfile or migration edits, and widened public APIs.
 
 ### 2. Trust Boundaries & Authorization
-- Every new route, RPC, or server action: who can call it, what tenant/workspace scope is checked, and is authorization enforced server-side (not merely hidden in UI)?
-- Check for privilege escalation, missing RLS/scope filters, secret leakage in logs, or unsafe raw SQL/HTML interpolation.
+- For every new route, RPC, or server action: who can call it, what tenant or workspace scope is checked, and is that check enforced on the server?
+- Look for privilege escalation, missing RLS or scope filters, secrets in logs, and unsafe raw SQL or HTML interpolation.
 
 ### 3. Data Integrity & Edge Cases
-- **Silent truncation**: Queries with `.limit(1000)` or missing pagination over growing tables.
-- **Partial failures & idempotency**: Retried webhooks, duplicate inserts, or non-atomic multi-step writes.
-- **Boundary values**: Empty lists, `null`/`undefined`, zero/negative numbers, timezone/locale edge cases, stale caches.
+- **Silent truncation**: queries with `.limit(1000)` or missing pagination on growing tables.
+- **Retries & idempotency**: duplicate webhooks, double inserts, or partial multi-step writes.
+- **Boundary inputs**: empty lists, `null`/`undefined`, zero or negative counts, timezone and locale edges, stale caches.
 
-### 4. Concurrency & Lifecycle
-- Race conditions, missing locks/transactions, fire-and-forget promises, leaked timers/listeners, or abort handling.
+### 4. Concurrency & Cleanup
+- Race conditions, missing transactions or locks, unawaited promises, leaked timers or listeners, and missing abort handling.
 
-### 5. Tests & Verification Evidence
-- Does the diff include a test that **actually fails** if the bug is reintroduced?
-- Flag mock-heavy tests that only assert mock call counts while bypassing real logic.
+### 5. Real Test Coverage
+- Does the test actually fail if you revert the fix?
+- Flag mock-heavy tests that assert call counts while skipping the real logic.
 
 ## Output Format
 
-Group findings strictly by severity — never pad with fake nits if the diff is clean:
-- **Blocker (Must Fix)**: `path/to/file.ts:123` — What breaks, exact trigger scenario, minimal fix.
-- **Important (Should Fix)**: `path/to/file.ts:88` — Edge case, performance, or maintainability risk.
-- **Checked & Clean**: Briefly name the risky areas you verified (e.g., authz, migration idempotency) so the author knows they were audited.
+Group by severity and do not invent nitpicks when a diff is clean:
+- **Blocker**: `path/to/file.ts:123` — what breaks, how to trigger it, smallest fix.
+- **Important**: `path/to/file.ts:88` — edge case, scaling, or maintenance risk.
+- **Checked & Clean**: list the risky areas you actually audited (authz, migration idempotency, pagination) so the author knows they were checked.

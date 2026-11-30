@@ -2,7 +2,7 @@
   "schema_version": 1,
   "slug": "diff-first-code-review",
   "version": "1.0.0",
-  "description": "Perform high-signal, diff-first code reviews focused on correctness, authorization, race conditions, and data integrity with line-anchored findings.",
+  "description": "Review pull requests for real bugs, authorization gaps, race conditions, and silent truncation with line-anchored findings.",
   "execution_mode": "instructions_only",
   "license": "MIT"
 }

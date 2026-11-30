@@ -1,23 +1,23 @@
 # Context Engineering & Token Reduction Agent Skills
 
-Practical, instructions-only Agent Skills to **reduce token usage**, **prevent context window bloat**, and run **high-signal diff-first code reviews** in AI coding agents.
+Plain-Markdown Agent Skills for cutting wasted token spend, keeping long sessions sharp, and running diff-first code reviews in coding agents.
 
-Built by [Dokki](https://dokki.one) and compatible with **Claude Code**, **OpenAI Codex**, **Cursor**, **OpenClaw**, **Antigravity**, **Gemini CLI**, and **Dokki Skill Hub**.
+Works with **Claude Code**, **OpenAI Codex**, **Cursor**, **OpenClaw**, **Antigravity**, **Gemini CLI**, and **Dokki Skill Hub**.
 
-> Browse agent-tooling & coding skills online: **[dokki.one/skills/category/agent-tooling](https://dokki.one/skills/category/agent-tooling)**
+Browse online with pinned commit provenance: [dokki.one/skills/category/agent-tooling](https://dokki.one/skills/category/agent-tooling)
 
-## Included Skills
+## Skills
 
-| Skill | Path | What it does | Dokki Skill Hub |
+| Skill | Source | What it handles | Dokki Skill Hub |
 |---|---|---|---|
-| **reduce-token-usage** | [`skills/reduce-token-usage/SKILL.md`](skills/reduce-token-usage/SKILL.md) | Cut coding-agent token burn by 40–70% using targeted search, line-windowed reads, bounded diffs, and compact outputs | [View on Dokki](https://dokki.one/skills/Dokki-lab/context-token-skills/skills/reduce-token-usage) |
-| **diff-first-code-review** | [`skills/diff-first-code-review/SKILL.md`](skills/diff-first-code-review/SKILL.md) | Review PRs by blast radius, authz, concurrency, and data integrity first — line-anchored findings, zero style nitpicks | [View on Dokki](https://dokki.one/skills/Dokki-lab/context-token-skills/skills/diff-first-code-review) |
-| **context-window-hygiene** | [`skills/context-window-hygiene/SKILL.md`](skills/context-window-hygiene/SKILL.md) | Prevent long-session degradation with progressive disclosure, scratchpad offloading, and structured 7-part handoffs | [View on Dokki](https://dokki.one/skills/Dokki-lab/context-token-skills/skills/context-window-hygiene) |
+| **reduce-token-usage** | [`skills/reduce-token-usage/SKILL.md`](skills/reduce-token-usage/SKILL.md) | Avoids whole-file dumps, caps noisy command output, batches reads, and runs narrow checks first | [View](https://dokki.one/skills/Dokki-lab/context-token-skills/skills/reduce-token-usage) |
+| **diff-first-code-review** | [`skills/diff-first-code-review/SKILL.md`](skills/diff-first-code-review/SKILL.md) | Reviews PRs for authz, data bugs, and race conditions first, with line-anchored findings and no style nits | [View](https://dokki.one/skills/Dokki-lab/context-token-skills/skills/diff-first-code-review) |
+| **context-window-hygiene** | [`skills/context-window-hygiene/SKILL.md`](skills/context-window-hygiene/SKILL.md) | Keeps long sessions clean with progressive reads, scratch files, subagent isolation, and 7-part handoffs | [View](https://dokki.one/skills/Dokki-lab/context-token-skills/skills/context-window-hygiene) |
 
-## Quick Install
+## Install
 
 ### Dokki Skill Hub
-Open **Workspace → Agents → Skills** in [Dokki](https://dokki.one/skills/category/agent-tooling), click **Install from GitHub**, and paste:
+Open **Workspace → Agents → Skills** in [Dokki](https://dokki.one/skills/category/agent-tooling), pick **Install from GitHub**, and paste:
 `https://github.com/Dokki-lab/context-token-skills/tree/main/skills/reduce-token-usage`
 
 ### Claude Code / Codex / Cursor
@@ -26,10 +26,10 @@ git clone https://github.com/Dokki-lab/context-token-skills.git /tmp/context-tok
 cp -r /tmp/context-token-skills/skills/* ~/.claude/skills/
 ```
 
-## Related Dokki Open-Source Skill Repositories
-- [Dokki-lab/marketing-seo-skills](https://github.com/Dokki-lab/marketing-seo-skills) — PMM, SEO audits, GEO AI visibility, launch announcements
-- [Dokki-lab/writing-research-skills](https://github.com/Dokki-lab/writing-research-skills) — Anti-AI-slop writing (EN/ZH), deep research briefs, executive memos
-- [Dokki-lab/community-skills](https://github.com/Dokki-lab/community-skills) — Community Skills index & contribution hub
+## More Dokki Skill Repositories
+- [Dokki-lab/marketing-seo-skills](https://github.com/Dokki-lab/marketing-seo-skills) — PMM, SEO audits, GEO checks, launch announcements
+- [Dokki-lab/writing-research-skills](https://github.com/Dokki-lab/writing-research-skills) — Anti-AI-slop editing (EN/ZH), research briefs, executive memos
+- [Dokki-lab/community-skills](https://github.com/Dokki-lab/community-skills) — Index of Dokki public skills and contributor guide
 
 ## License
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
